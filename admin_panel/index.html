@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balaji Medicos – Pharmacist Dashboard</title>
+  <meta name="description" content="Admin dashboard for pharmacists to review and approve prescription orders at Balaji Medicos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🏥</div>
+        <div>
+          <h1 class="brand-name">Balaji Medicos</h1>
+          <p class="brand-sub">Pharmacist Dashboard</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-label" id="statusLabel">Connecting…</span>
+        <button class="btn btn-outline" id="refreshBtn" onclick="loadOrders()">↻ Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main ── -->
+  <main class="main">
+
+    <!-- Stats bar -->
+    <div class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-value" id="statPending">–</span>
+        <span class="stat-label">Awaiting Review</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statApproved">–</span>
+        <span class="stat-label">Approved Today</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statRejected">–</span>
+        <span class="stat-label">Rejected Today</span>
+      </div>
+    </div>
+
+    <!-- Orders Table -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Pending Prescription Orders</h2>
+        <span class="badge badge-warning" id="pendingBadge">0 pending</span>
+      </div>
+
+      <div id="loadingState" class="empty-state">
+        <div class="spinner"></div>
+        <p>Loading orders…</p>
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">✅</div>
+        <p class="empty-title">All caught up!</p>
+        <p class="empty-sub">No orders are awaiting prescription review.</p>
+      </div>
+
+      <div id="tableWrapper" class="table-wrapper hidden">
+        <table class="orders-table" id="ordersTable">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Phone</th>
+              <th>Medicine</th>
+              <th>Qty</th>
+              <th>Prescription</th>
+              <th>Submitted</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Approve/Reject Modal ── -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Confirm Action</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalDesc"></p>
+        <div id="noteGroup" class="form-group hidden">
+          <label for="rejectNote">Rejection reason (optional)</label>
+          <textarea id="rejectNote" class="form-textarea" rows="3" placeholder="e.g. Prescription is expired or illegible"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button class="btn" id="modalConfirmBtn" onclick="confirmAction()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast ── -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
