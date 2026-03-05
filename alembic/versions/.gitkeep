@@ -1,0 +1,3 @@
+# alembic/versions/
+# Auto-generated migration files will appear here.
+# Run: alembic revision --autogenerate -m "initial schema"
